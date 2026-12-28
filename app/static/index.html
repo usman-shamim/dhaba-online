@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhaba Express Online</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>Dhaba Express <span>Online</span></h1>
+    <div id="who"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <!-- Shown when nobody is logged in -->
+  <section id="login-box" class="card">
+    <h2>Log in or register</h2>
+    <form id="login-form">
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="row">
+        <button type="submit">Log in</button>
+        <button type="button" id="register-btn" class="ghost">Register</button>
+      </div>
+    </form>
+    <p class="hint">Username: 3 to 20 small letters, numbers or _. Password: at least 8 characters.</p>
+  </section>
+
+  <!-- Customer view -->
+  <div id="shop" hidden>
+    <section class="card">
+      <h2>Menu</h2>
+      <div id="menu" class="menu"></div>
+    </section>
+
+    <section class="card">
+      <h2>Your order</h2>
+      <ul id="cart" class="cart"></ul>
+      <p class="total">Total: Rs <b id="cart-total">0</b></p>
+      <form id="order-form">
+        <label>Address <input name="address" minlength="10" maxlength="200" required placeholder="House 12, Street 4, Gulshan, Karachi"></label>
+        <label>Note (optional) <input name="note" maxlength="200" placeholder="Less spicy please"></label>
+        <button type="submit">Place order</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row between"><h2>My orders</h2><button type="button" id="refresh-btn" class="ghost">Refresh</button></div>
+      <ul id="orders" class="orders"></ul>
+    </section>
+  </div>
+
+  <!-- Staff view -->
+  <div id="staff" hidden>
+    <section class="card">
+      <h2>Kitchen</h2>
+      <p>Pay, cook and deliver every placed order. Two stoves, so orders wait their turn.</p>
+      <div class="row"><button type="button" id="cook-btn">Start cooking</button><span id="cook-result"></span></div>
+    </section>
+    <section class="card">
+      <div class="row between"><h2>Sales report</h2><button type="button" id="report-btn" class="ghost">Refresh</button></div>
+      <div id="report"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">Learning project. No real money moves. API docs: <a href="/docs">/docs</a></footer>
+<script src="/app.js"></script>
+</body>
+</html>

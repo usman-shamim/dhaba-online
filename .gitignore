@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+db/
+logs/
+*.db
+
+.vercel
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

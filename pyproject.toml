@@ -1,0 +1,21 @@
+[project]
+name = "dhaba-online"
+version = "1.0.0"
+description = "Dhaba Express Online: the FastAPI version of Dhaba Express"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.169.1",
+    "sqlmodel>=0.0.53",
+    "pyjwt>=2.15.1",
+    "pwdlib[argon2]>=0.4.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
